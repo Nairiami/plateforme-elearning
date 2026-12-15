@@ -1,58 +1,81 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Plateforme web de e-learning
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Projet du module **PFEL** – Master 2 IAA – Année universitaire 2026/2027
+Réalisé par **Nairi Mohammed Elamine**
 
-## About Laravel
+Application web qui centralise les cours, les échanges entre enseignants et étudiants, et le suivi des apprentissages.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fonctionnalités
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Espace | Fonctionnalités |
+| --- | --- |
+| Visiteur | Catalogue public avec recherche et filtre par catégorie, inscription, connexion |
+| Étudiant | Inscription aux cours, lecture des chapitres et ressources (PDF, vidéo, lien), progression en %, quiz à correction automatique, dépôt de devoirs avec date limite, forum, page « Mes notes », notifications |
+| Enseignant | Gestion des cours, chapitres et ressources, quiz QCM et résultats, devoirs et notation, annonces, suivi des étudiants, modération de son forum |
+| Administrateur | Statistiques, gestion des utilisateurs et des rôles, désactivation de comptes, catégories, modération des cours et du forum |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Technologies
 
-## Learning Laravel
+- **Laravel 13** (PHP 8.5) – architecture MVC
+- **MySQL** (XAMPP)
+- **Blade + Tailwind CSS**
+- **Laravel Breeze** (authentification)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Installation
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Prérequis : PHP 8.2 ou plus, Composer, Node.js, MySQL.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone <adresse-du-depot>
+cd elearning
+composer install
+npm install
+npm run build
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Dans le fichier `.env`, configurer la base de données :
 
-## Contributing
+```
+DB_CONNECTION=mysql
+DB_DATABASE=elearning
+DB_USERNAME=root
+DB_PASSWORD=
+APP_TIMEZONE=Europe/Paris
+APP_LOCALE=fr
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Créer la base `elearning` dans MySQL, puis :
 
-## Code of Conduct
+```bash
+php artisan migrate --seed
+php artisan storage:link
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+L'application est accessible sur http://127.0.0.1:8000
 
-## Security Vulnerabilities
+## Comptes de démonstration
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Mot de passe de tous les comptes : `password`
 
-## License
+| Rôle | E-mail |
+| --- | --- |
+| Administrateur | admin@elearning.test |
+| Enseignant | enseignant@elearning.test |
+| Étudiant | etudiant@elearning.test |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Organisation du code
+
+| Dossier | Contenu |
+| --- | --- |
+| `app/Http/Controllers/Admin` | Utilisateurs, catégories, modération |
+| `app/Http/Controllers/Teacher` | Cours, chapitres, ressources, quiz, devoirs, annonces |
+| `app/Http/Controllers/Student` | Inscription, suivi des cours, quiz, rendus, notes |
+| `app/Http/Middleware/RoleMiddleware.php` | Contrôle d'accès par rôle |
+| `app/Models` | Modèles Eloquent et relations |
+| `database/migrations` | Création des 17 tables |
+| `database/seeders` | Données de démonstration |
+| `resources/views` | Vues Blade |
+| `routes/web.php` | Routes de l'application |
